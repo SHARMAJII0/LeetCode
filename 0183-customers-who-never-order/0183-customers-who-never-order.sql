@@ -1,7 +1,8 @@
 # Write your MySQL query statement below
-SELECT name AS Customers
-FROM Customers
-WHERE id NOT IN (
-    SELECT customerId
-    FROM Orders
+SELECT C.name AS Customers
+FROM Customers C
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Orders O
+    WHERE O.customerId = C.id
 );
